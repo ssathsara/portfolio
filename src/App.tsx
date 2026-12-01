@@ -90,8 +90,8 @@ function Hero() {
   return (
     <section id="top" className="on-deep bg-deep text-white">
       <div className={`${wrap} pt-10 pb-16 sm:pt-14 sm:pb-20`}>
-        <h1 className="text-[clamp(2.75rem,6.85vw,5.5rem)] leading-none font-extrabold tracking-[-0.03em] lg:whitespace-nowrap">{profile.name}</h1>
-        <div className="mt-10 grid gap-x-16 gap-y-12 lg:mt-12 lg:grid-cols-[1fr_1.55fr]">
+        <h1 className="text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.1] font-extrabold tracking-tight lg:whitespace-nowrap">{profile.name}</h1>
+        <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[1fr_1.55fr]">
           <div className="min-w-0">
             <p className="text-2xl leading-snug font-semibold text-gold">
               {profile.role}
