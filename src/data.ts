@@ -1,7 +1,7 @@
 // All site text lives here. Edit this file to update the portfolio.
 
 export const profile = {
-  name: 'Sathsara Sammani Koralege',
+  name: 'Koralege Sathsara Sammani',
   role: 'Full Stack Software Developer',
   location: 'Matara, Sri Lanka',
   intro:
@@ -122,7 +122,7 @@ export const jobs = [
   },
   {
     title: 'Software Engineer – Full Stack',
-    company: 'Elevex Technologies (Pvt) Ltd, Sri Lanka',
+    company: 'Elevex Technologies (Pvt) Ltd (formerly Ceylon Linux), Sri Lanka',
     dates: 'Aug 2022 – Jul 2025',
     points: [
       'Designed and implemented scalable Sales Force Automation (SFA) applications that improved sales efficiency.',
