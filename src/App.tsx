@@ -77,17 +77,23 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function ProjectRow({ project: p }: { project: Project }) {
   return (
-    <article id={p.id} className="grid gap-x-16 gap-y-7 border-t border-line py-10 lg:grid-cols-2 lg:py-14">
+    <article id={p.id} className="grid items-start gap-x-14 gap-y-8 border-t border-line py-10 lg:grid-cols-[1fr_1.3fr] lg:py-14">
       <div>
         <p className="font-semibold text-teal">{p.kind}</p>
         <h3 className="mt-1 text-3xl font-bold tracking-tight">{p.name}</h3>
-        <p className="mt-4 max-w-[34rem] text-lg leading-relaxed text-muted">{p.summary}</p>
+        <p className="mt-4 text-lg leading-relaxed text-muted">{p.summary}</p>
+        <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed marker:text-teal">
+          {p.highlights.map((h) => <li key={h}>{h}</li>)}
+        </ul>
         <External href={p.repo} className="mt-5 inline-block py-1 font-bold text-teal underline decoration-2 underline-offset-4 hover:text-ink">
           View code<span className="sr-only"> for {p.name} on GitHub</span>
         </External>
       </div>
-      <div>
-        <ol aria-label="Architecture" className="flex flex-wrap items-center gap-y-2 text-sm font-semibold">
+      <div className="min-w-0">
+        <External href={p.image.src} className="block overflow-hidden rounded-lg border border-line bg-white">
+          <img {...p.image} loading="lazy" className="block h-auto w-full" />
+        </External>
+        <ol aria-label="Architecture" className="mt-5 flex flex-wrap items-center gap-y-2 text-sm font-semibold">
           {p.flow.map((step, i) => (
             <li key={step} className="flex items-center">
               {i > 0 && <span aria-hidden="true" className="h-px w-3 bg-teal sm:w-5" />}
@@ -95,10 +101,7 @@ function ProjectRow({ project: p }: { project: Project }) {
             </li>
           ))}
         </ol>
-        <ul className="mt-6 list-disc space-y-3 pl-5 leading-relaxed marker:text-teal">
-          {p.highlights.map((h) => <li key={h}>{h}</li>)}
-        </ul>
-        <p className="mt-5 text-sm text-muted">{p.stack.join(', ')}</p>
+        <p className="mt-3 text-sm text-muted">{p.stack.join(', ')}</p>
       </div>
     </article>
   )
@@ -112,6 +115,7 @@ export default function App() {
         <Hero />
 
         <Section id="projects" title="Projects">
+          <p className="mb-8 -mt-4 text-muted">Screenshots show demo data.</p>
           {projects.map((p) => <ProjectRow key={p.id} project={p} />)}
         </Section>
 

@@ -21,6 +21,7 @@ export type Project = {
   flow: string[]
   stack: string[]
   repo: string
+  image: { src: string; alt: string; width: number; height: number }
 }
 
 export const projects: Project[] = [
@@ -38,6 +39,7 @@ export const projects: Project[] = [
     flow: ['Vue app', 'Laravel API', 'MySQL + Redis'],
     stack: ['Laravel 13', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'Pinia', 'Docker'],
     repo: 'https://github.com/ssathsara/cosmetic_clinic',
+    image: { src: '/projects/clinic.webp', alt: 'Clinic Manager booking page showing treatments and prices for a demo clinic', width: 1440, height: 900 },
   },
   {
     id: 'pos',
@@ -53,6 +55,7 @@ export const projects: Project[] = [
     flow: ['Vue renderer', 'Validated IPC', 'Electron services', 'SQLite'],
     stack: ['Electron', 'Vue 3', 'TypeScript', 'Drizzle ORM', 'Vitest', 'Playwright'],
     repo: 'https://github.com/ssathsara/pos-green-hut',
+    image: { src: '/projects/pos.webp', alt: 'Green Hut POS sale screen with a product grid and a two-item cart', width: 1440, height: 757 },
   },
   {
     id: 'docspace',
@@ -68,6 +71,7 @@ export const projects: Project[] = [
     flow: ['React SPA', 'Laravel API', 'Queue workers', 'MySQL'],
     stack: ['Laravel 12', 'React', 'TypeScript', 'PDF.js', 'Redis', 'Docker'],
     repo: 'https://github.com/ssathsara/pdf-editor',
+    image: { src: '/projects/docspace.webp', alt: 'DocSpace editor with a sample agreement open', width: 1440, height: 900 },
   },
   {
     id: 'tuition',
@@ -83,6 +87,7 @@ export const projects: Project[] = [
     flow: ['Vue app', 'Laravel API', 'Job queue', 'MySQL'],
     stack: ['Laravel 12', 'Vue 3', 'TypeScript', 'Pinia', 'Redis', 'Docker'],
     repo: 'https://github.com/ssathsara/tutionpro',
+    image: { src: '/projects/tuition.webp', alt: 'TuitionPro dashboard showing attendance, fee collection and today’s classes', width: 1440, height: 900 },
   },
   {
     id: 'shopsphere',
@@ -98,6 +103,7 @@ export const projects: Project[] = [
     flow: ['React SPA', 'REST API', 'Service layer', 'MySQL'],
     stack: ['Laravel 12', 'React 19', 'Tailwind CSS', 'Recharts', 'PHPUnit', 'Vitest'],
     repo: 'https://github.com/ssathsara/e-commerce',
+    image: { src: '/projects/shopsphere.webp', alt: 'ShopSphere admin dashboard with revenue and order charts', width: 1440, height: 900 },
   },
 ]
 
