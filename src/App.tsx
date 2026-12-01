@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { background, jobs, profile, projects, skills, type Project } from './data'
 
-const wrap = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+const wrap = 'mx-auto w-full max-w-7xl px-5 sm:px-8'
 
 const navLinks = [
   ['Projects', '#projects'],
@@ -18,14 +18,22 @@ function External({ href, className, children }: { href: string; className?: str
   )
 }
 
+function Arrow({ className = '' }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 11 11 5M6 5h5v5" />
+    </svg>
+  )
+}
+
 function Header() {
   return (
-    <header className="on-deep sticky top-0 z-10 bg-deep text-white">
-      <div className={`${wrap} flex h-15 items-center justify-between gap-4`}>
-        <a href="#top" className="hidden font-bold sm:block">Sathsara</a>
-        <nav aria-label="Main" className="flex w-full justify-between text-sm sm:w-auto sm:gap-7 sm:text-base">
+    <header className="on-deep sticky top-0 z-10 border-b border-white/10 bg-deep text-white">
+      <div className={`${wrap} flex h-16 items-center justify-between gap-4`}>
+        <a href="#top" className="hidden text-lg font-bold tracking-tight sm:block">Sathsara</a>
+        <nav aria-label="Main" className="flex w-full justify-between text-sm font-medium sm:-mr-4 sm:w-auto sm:gap-1 sm:text-base">
           {navLinks.map(([label, href]) => (
-            <a key={href} href={href} className="py-2 text-mist hover:text-white">{label}</a>
+            <a key={href} href={href} className="rounded-full py-2 text-mist transition-colors hover:text-white sm:px-4 sm:hover:bg-white/10">{label}</a>
           ))}
         </nav>
       </div>
@@ -33,75 +41,136 @@ function Header() {
   )
 }
 
+function Showcase() {
+  const [activeId, setActiveId] = useState(projects[0].id)
+  const active = projects.find((p) => p.id === activeId) ?? projects[0]
+
+  return (
+    <div className="min-w-0">
+      <div role="group" aria-label="Choose a project to preview" className="flex flex-wrap gap-1">
+        {projects.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            aria-pressed={p.id === active.id}
+            onClick={() => setActiveId(p.id)}
+            className="cursor-pointer rounded-full px-3.5 py-2 text-sm font-semibold text-mist transition-colors hover:bg-white/10 hover:text-white aria-pressed:bg-white aria-pressed:text-deep"
+          >
+            {p.name}
+          </button>
+        ))}
+      </div>
+      <a href={`#${active.id}`} aria-label={`Read about ${active.name}`} className="group mt-4 block rounded-2xl">
+        <span className="relative block aspect-[1440/757] overflow-hidden rounded-2xl bg-white shadow-2xl shadow-black/40">
+          {projects.map((p) => (
+            <img
+              key={p.id}
+              src={p.image.src}
+              width={p.image.width}
+              height={p.image.height}
+              alt={p.id === active.id ? p.image.alt : ''}
+              aria-hidden={p.id !== active.id}
+              className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${p.id === active.id ? 'opacity-100' : 'opacity-0'}`}
+            />
+          ))}
+        </span>
+        <span className="mt-4 flex items-center justify-between gap-4">
+          <span className="text-mist">{active.kind}</span>
+          <span className="flex items-center gap-1 font-semibold whitespace-nowrap transition-colors group-hover:text-gold">
+            Details <Arrow className="rotate-135" />
+          </span>
+        </span>
+      </a>
+    </div>
+  )
+}
+
 function Hero() {
-  const outline = 'rounded-md px-5 py-3 font-semibold ring-1 ring-mist/60 ring-inset hover:bg-white/10'
+  const outline = 'rounded-full px-6 py-3 font-semibold ring-1 ring-mist/50 ring-inset transition-colors hover:bg-white/10'
   return (
     <section id="top" className="on-deep bg-deep text-white">
-      <div className={`${wrap} grid gap-14 pt-12 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[1.5fr_1fr] lg:gap-20`}>
-        <div>
-          <h1 className="text-5xl leading-[1.02] font-extrabold tracking-tight sm:text-7xl">{profile.name}</h1>
-          <p className="mt-6 text-xl font-semibold text-gold">{profile.role}, {profile.location}</p>
-          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-mist">{profile.intro}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href={`mailto:${profile.email}`} className="rounded-md bg-gold px-5 py-3 font-bold text-ink hover:bg-white">Email me</a>
-            <a href={profile.cv} download className={outline}>Download CV</a>
-            <External href={profile.github} className={outline}>GitHub</External>
+      <div className={`${wrap} pt-10 pb-16 sm:pt-14 sm:pb-20`}>
+        <h1 className="text-[clamp(2.75rem,6.85vw,5.5rem)] leading-none font-extrabold tracking-[-0.03em] lg:whitespace-nowrap">{profile.name}</h1>
+        <div className="mt-10 grid gap-x-16 gap-y-12 lg:mt-12 lg:grid-cols-[1fr_1.55fr]">
+          <div className="min-w-0">
+            <p className="text-2xl leading-snug font-semibold text-gold">
+              {profile.role}
+              <span className="block text-mist">{profile.location}</span>
+            </p>
+            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-mist">{profile.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${profile.email}`} className="rounded-full bg-gold px-6 py-3 font-bold text-ink transition-colors hover:bg-white">Email me</a>
+              <a href={profile.cv} download className={outline}>Download CV</a>
+              <External href={profile.github} className={outline}>GitHub</External>
+            </div>
           </div>
+          <Showcase />
         </div>
-        <nav aria-label="Project list" className="self-end">
-          <h2 className="text-sm font-semibold text-mist">Selected projects</h2>
-          <ul className="mt-3 border-t border-white/25">
-            {projects.map((p) => (
-              <li key={p.id} className="border-b border-white/25">
-                <a href={`#${p.id}`} className="group block py-3">
-                  <span className="block text-lg font-bold group-hover:text-gold">{p.name}</span>
-                  <span className="block text-sm text-mist">{p.kind}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
     </section>
   )
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function SectionTitle({ children }: { children: ReactNode }) {
+  return <h2 className="text-4xl font-extrabold tracking-tight sm:text-5xl">{children}</h2>
+}
+
+function SplitSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} className={`${wrap} pt-16 sm:pt-24`}>
-      <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h2>
-      <div className="mt-8">{children}</div>
+    <section id={id} className={`${wrap} grid gap-x-16 gap-y-8 pt-20 sm:pt-28 lg:grid-cols-[1fr_2.2fr]`}>
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <SectionTitle>{title}</SectionTitle>
+      </div>
+      <div className="min-w-0">{children}</div>
     </section>
   )
 }
 
-function ProjectRow({ project: p }: { project: Project }) {
+function Chips({ items }: { items: string[] }) {
   return (
-    <article id={p.id} className="grid items-start gap-x-14 gap-y-8 border-t border-line py-10 lg:grid-cols-[1fr_1.3fr] lg:py-14">
-      <div>
+    <ul className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <li key={item} className="rounded-full bg-tint px-3 py-1 text-sm font-medium">{item}</li>
+      ))}
+    </ul>
+  )
+}
+
+function ProjectCard({ project: p, featured }: { project: Project; featured: boolean }) {
+  return (
+    <article
+      id={p.id}
+      className={`flex flex-col overflow-hidden rounded-3xl border border-line bg-white ${featured ? 'lg:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]' : ''}`}
+    >
+      <External href={p.image.src} className={`group block overflow-hidden bg-tint ${featured ? 'lg:flex lg:items-center lg:p-8' : ''}`}>
+        <img
+          {...p.image}
+          loading="lazy"
+          className={`block aspect-[1440/757] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.02] ${featured ? 'lg:aspect-auto lg:h-auto lg:rounded-xl lg:shadow-lg lg:shadow-deep/10' : ''}`}
+        />
+        <span className="sr-only">Open full-size screenshot</span>
+      </External>
+      <div className="flex grow flex-col p-6 sm:p-9">
         <p className="font-semibold text-teal">{p.kind}</p>
         <h3 className="mt-1 text-3xl font-bold tracking-tight">{p.name}</h3>
         <p className="mt-4 text-lg leading-relaxed text-muted">{p.summary}</p>
-        <ul className="mt-5 list-disc space-y-2 pl-5 leading-relaxed marker:text-teal">
+        <ul className="mt-5 mb-7 list-disc space-y-2 pl-5 leading-relaxed marker:text-teal">
           {p.highlights.map((h) => <li key={h}>{h}</li>)}
         </ul>
-        <External href={p.repo} className="mt-5 inline-block py-1 font-bold text-teal underline decoration-2 underline-offset-4 hover:text-ink">
-          View code<span className="sr-only"> for {p.name} on GitHub</span>
-        </External>
-      </div>
-      <div className="min-w-0">
-        <External href={p.image.src} className="block overflow-hidden rounded-lg border border-line bg-white">
-          <img {...p.image} loading="lazy" className="block h-auto w-full" />
-        </External>
-        <ol aria-label="Architecture" className="mt-5 flex flex-wrap items-center gap-y-2 text-sm font-semibold">
-          {p.flow.map((step, i) => (
-            <li key={step} className="flex items-center">
-              {i > 0 && <span aria-hidden="true" className="h-px w-3 bg-teal sm:w-5" />}
-              <span className="rounded border border-teal bg-white px-2.5 py-1.5 whitespace-nowrap">{step}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 text-sm text-muted">{p.stack.join(', ')}</p>
+        <div className="mt-auto space-y-5 border-t border-line pt-6">
+          <ol aria-label="Architecture" className="flex flex-wrap items-center gap-y-1 text-sm font-semibold">
+            {p.flow.map((step, i) => (
+              <li key={step} className="flex items-center whitespace-nowrap">
+                {i > 0 && <span aria-hidden="true" className="mx-2 h-px w-4 bg-teal" />}
+                {step}
+              </li>
+            ))}
+          </ol>
+          <Chips items={p.stack} />
+          <External href={p.repo} className="inline-flex items-center gap-1.5 rounded-full bg-deep px-5 py-2.5 font-semibold text-white transition-colors hover:bg-teal">
+            View code<span className="sr-only"> for {p.name} on GitHub</span> <Arrow />
+          </External>
+        </div>
       </div>
     </article>
   )
@@ -111,70 +180,76 @@ export default function App() {
   return (
     <>
       <Header />
-      <main>
+      <main className="pb-24 sm:pb-32">
         <Hero />
 
-        <Section id="projects" title="Projects">
-          <p className="mb-8 -mt-4 text-muted">Screenshots show demo data.</p>
-          {projects.map((p) => <ProjectRow key={p.id} project={p} />)}
-        </Section>
+        <section id="projects" className={`${wrap} pt-20 sm:pt-28`}>
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+            <SectionTitle>Projects</SectionTitle>
+            <p className="text-muted">Screenshots show demo data.</p>
+          </div>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            {projects.map((p, i) => <ProjectCard key={p.id} project={p} featured={i === 0} />)}
+          </div>
+        </section>
 
-        <Section id="experience" title="Experience">
-          <ol>
-            {jobs.map((j) => (
-              <li key={j.company} className="grid gap-x-16 gap-y-3 border-t border-line py-8 md:grid-cols-[11rem_1fr]">
+        <SplitSection id="experience" title="Experience">
+          <ol className="ml-2 space-y-12 border-l-2 border-line">
+            {jobs.map((j, i) => (
+              <li key={j.company} className="relative pl-7 sm:pl-10">
+                <span aria-hidden="true" className={`absolute top-1 -left-[9px] size-4 rounded-full border-2 border-teal ${i === 0 ? 'bg-teal' : 'bg-paper'}`} />
                 <p className="font-semibold text-teal">{j.dates}</p>
-                <div>
-                  <h3 className="text-xl font-bold">{j.title}</h3>
-                  <p className="text-muted">{j.company}</p>
-                  <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 leading-relaxed marker:text-teal">
-                    {j.points.map((point) => <li key={point}>{point}</li>)}
-                  </ul>
-                </div>
+                <h3 className="mt-1 text-2xl font-bold tracking-tight">{j.title}</h3>
+                <p className="mt-1 text-lg text-muted">{j.company}</p>
+                <ul className="mt-4 max-w-[42rem] list-disc space-y-2 pl-5 leading-relaxed marker:text-teal">
+                  {j.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
               </li>
             ))}
           </ol>
-        </Section>
+        </SplitSection>
 
-        <Section id="skills" title="Skills">
-          <dl className="grid gap-x-16 md:grid-cols-2">
+        <SplitSection id="skills" title="Skills">
+          <dl className="border-b border-line">
             {skills.map((s) => (
-              <div key={s.label} className="border-t border-line py-5">
-                <dt className="font-bold">{s.label}</dt>
-                <dd className="mt-1 leading-relaxed text-muted">{s.items}</dd>
+              <div key={s.label} className="grid gap-x-8 gap-y-3 border-t border-line py-5 sm:grid-cols-[9rem_1fr]">
+                <dt className="text-lg font-bold">{s.label}</dt>
+                <dd><Chips items={s.items.split(', ')} /></dd>
               </div>
             ))}
           </dl>
-        </Section>
+        </SplitSection>
 
-        <Section id="background" title="Background">
-          <div className="grid gap-x-16 pb-20 md:grid-cols-2">
+        <SplitSection id="background" title="Background">
+          <div className="border-b border-line">
             {background.map((b) => (
-              <div key={b.heading} className="border-t border-line py-6">
-                <h3 className="font-semibold text-teal">{b.heading}</h3>
-                {b.entries.map((e) => (
-                  <div key={e.title} className="mt-2">
-                    <p className="font-bold">{e.title}</p>
-                    <p className="text-muted">{e.detail}</p>
-                  </div>
-                ))}
+              <div key={b.heading} className="grid gap-x-8 gap-y-3 border-t border-line py-6 sm:grid-cols-[9rem_1fr]">
+                <h3 className="text-lg font-bold">{b.heading}</h3>
+                <div className="space-y-4">
+                  {b.entries.map((e) => (
+                    <div key={e.title}>
+                      <p className="leading-snug font-semibold">{e.title}</p>
+                      <p className="mt-1 text-muted">{e.detail}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-        </Section>
+        </SplitSection>
       </main>
 
       <footer id="contact" className="on-deep bg-deep text-white">
-        <div className={`${wrap} py-16 sm:py-24`}>
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl">Hiring a full stack developer?</h2>
-          <p className="mt-4 text-lg text-mist">Email is the best way to reach me.</p>
-          <a href={`mailto:${profile.email}`} className="mt-7 inline-block text-lg font-bold break-all text-gold underline decoration-2 underline-offset-6 hover:text-white sm:text-2xl">
+        <div className={`${wrap} py-20 sm:py-28`}>
+          <h2 className="max-w-4xl text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl">Hiring a full stack developer?</h2>
+          <p className="mt-5 text-lg text-mist">Email is the best way to reach me.</p>
+          <a href={`mailto:${profile.email}`} className="mt-8 inline-block rounded-full bg-gold px-6 py-4 font-bold break-all text-ink transition-colors hover:bg-white sm:px-8 sm:text-xl">
             {profile.email}
           </a>
-          <div className="mt-8 flex flex-wrap gap-6 font-semibold">
-            <External href={profile.linkedin} className="py-1 hover:text-gold">LinkedIn</External>
-            <External href={profile.github} className="py-1 hover:text-gold">GitHub</External>
-            <a href={profile.cv} download className="py-1 hover:text-gold">Download CV</a>
+          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/15 pt-8 font-semibold">
+            <External href={profile.linkedin} className="flex items-center gap-1 py-1 transition-colors hover:text-gold">LinkedIn <Arrow /></External>
+            <External href={profile.github} className="flex items-center gap-1 py-1 transition-colors hover:text-gold">GitHub <Arrow /></External>
+            <a href={profile.cv} download className="py-1 transition-colors hover:text-gold">Download CV</a>
           </div>
         </div>
       </footer>

@@ -2,14 +2,14 @@
 
 export const profile = {
   name: 'Sathsara Sammani Koralege',
-  role: 'Full stack software developer',
-  location: 'Colombo, Sri Lanka',
+  role: 'Full Stack Software Developer',
+  location: 'Matara, Sri Lanka',
   intro:
-    'I build the systems clinics, shops and sales teams run their day on: bookings, check-in, stock, billing and the integrations between them. Five years in, mostly with Laravel, Vue and React.',
+    'I have 5 years of experience building web applications with Laravel, Vue.js and React. I currently develop healthcare software for an Australian provider, including a patient check-in kiosk and a booking system integrated with Best Practice Premier that cut reception workload by 50%.',
   email: 'sathsarasammani@gmail.com',
   linkedin: 'https://linkedin.com/in/sathsara-sammani',
   github: 'https://github.com/ssathsara',
-  cv: '/Sathsara-Sammani-Koralege-CV.pdf',
+  cv: '/Sathsara_Sammani_Full_Stack_Developer_CV.pdf',
 }
 
 export type Project = {
@@ -110,53 +110,48 @@ export const projects: Project[] = [
 export const jobs = [
   {
     title: 'Software Developer & Application Support Consultant',
-    company: 'Toolii Pty Ltd, Australia',
+    company: 'TOOLII Pty Ltd, Australia (Remote)',
     dates: 'Dec 2025 – Present',
     points: [
-      'Lead development and monitoring of AI-powered healthcare products, including a medical booking voice bot and a document management system.',
-      'Built a self-service kiosk and an appointment booking platform integrated with Best Practice software.',
-      'Built backend systems for a medical robot that supports patient check-in and intake.',
-      'Developed stock management with barcode scanning for clinical supplies.',
+      'Built a web-based medical appointment booking system for clinics, integrated with Best Practice Premier, a leading practice-management system in Australia, reducing reception workload by 50%.',
+      'Built a self-service patient check-in kiosk (medical robot) for clinics, including the backend systems that automate patient check-in and intake.',
+      'Developed a stock and inventory management system with barcode scanning for clinical supplies.',
+      'Monitor and support AI-powered healthcare systems, including a medical appointment booking voice bot (VBOT) and a medical document management system, and redesigned their legacy UI to be modern and user-friendly.',
+      'Troubleshoot and resolve complex technical and functional issues, keeping clinical and administrative applications highly available.',
     ],
   },
   {
-    title: 'Software Engineer, Full Stack',
-    company: 'Elevex Technologies (Pvt) Ltd',
-    dates: 'Jan 2025 – Jul 2025',
+    title: 'Software Engineer – Full Stack',
+    company: 'Elevex Technologies (Pvt) Ltd, Sri Lanka',
+    dates: 'Aug 2022 – Jul 2025',
     points: [
-      'Integrated ERP systems through APIs and middle databases, reducing manual data entry by 99%.',
-      'Optimized database performance and reduced system downtime by 95%.',
-      'Built SFA applications and the REST APIs behind their mobile clients.',
-      'Mentored junior developers and reviewed code.',
-    ],
-  },
-  {
-    title: 'Software Developer',
-    company: 'Ceylon Linux (Pvt) Ltd',
-    dates: 'Aug 2022 – Dec 2024',
-    points: [
-      'Built SFA applications with Laravel, Vue, React, MySQL and MSSQL.',
-      'Connected them to ERP systems with XML and CSV integrations.',
+      'Designed and implemented scalable Sales Force Automation (SFA) applications that improved sales efficiency.',
+      'Built and maintained RESTful APIs connecting mobile apps to backend services.',
+      'Integrated SFA with ERP systems through APIs, a middle database, and XML/CSV data exchange, reducing manual data entry by 99%.',
+      'Optimized database performance and resolved issues in existing systems, reducing downtime by 95%.',
+      'Mentored junior developers and carried out code reviews to maintain coding best practices.',
     ],
   },
   {
     title: 'Associate Software Engineer',
-    company: 'Akvasoft (Pvt) Ltd',
+    company: 'Akvasoft (Pvt) Ltd, Sri Lanka',
     dates: 'Jan 2021 – Aug 2022',
     points: [
-      'Automated data extraction and browser workflows with Python and Selenium.',
-      'Built Flask applications and REST APIs, and optimized AngularJS and Spring Boot systems.',
+      'Built and deployed Flask web applications and designed RESTful APIs for system integration.',
+      'Automated web scraping, data extraction, and browser workflows with Python and Selenium.',
+      'Improved the performance of systems built with AngularJS, Spring Boot, and Java.',
     ],
   },
 ]
 
 export const skills = [
-  { label: 'Backend', items: 'PHP, Laravel, CodeIgniter, Python, Flask, Java, Spring Boot' },
-  { label: 'Frontend', items: 'JavaScript, TypeScript, Vue.js, React, Tailwind CSS, Bootstrap, HTML, CSS' },
-  { label: 'Databases', items: 'MySQL, MSSQL, PostgreSQL, Oracle' },
-  { label: 'Tools', items: 'Git, GitHub, GitLab, Postman, Linux, Jira' },
-  { label: 'Practices', items: 'REST APIs, MVC, OOP, unit testing, CI/CD, Agile' },
-  { label: 'AI tools', items: 'Codex, Antigravity' },
+  { label: 'Languages', items: 'PHP, JavaScript, TypeScript, Python, Java' },
+  { label: 'Frameworks', items: 'Laravel, CodeIgniter, Vue.js, React.js, Flask, Spring Boot' },
+  { label: 'Frontend', items: 'HTML, CSS, Tailwind CSS, Bootstrap' },
+  { label: 'Databases', items: 'MySQL, PostgreSQL, Oracle' },
+  { label: 'Tools', items: 'Git, GitHub, GitLab, Jira, Postman, Insomnia' },
+  { label: 'AI Tools', items: 'Claude, Codex, Antigravity' },
+  { label: 'Practices', items: 'RESTful APIs, MVC, OOP, Agile, CI/CD, Unit Testing' },
 ]
 
 export const background = [
@@ -165,8 +160,15 @@ export const background = [
     entries: [
       {
         title: 'Bachelor of Information and Communication Technology (Hons)',
-        detail: 'University of Ruhuna, 2017–2021. GPA 3.39',
+        detail: 'University of Ruhuna, Faculty of Technology, 2017 – 2021. GPA 3.39',
       },
+    ],
+  },
+  {
+    heading: 'Certifications',
+    entries: [
+      { title: 'Business Management and Marketing (Foundation Level)', detail: 'International Business Studies Campus, Sri Lanka, 2024' },
+      { title: 'Human Resource Management (Foundation Level)', detail: 'International Business Studies Campus, Sri Lanka, 2024' },
     ],
   },
   {
@@ -174,15 +176,8 @@ export const background = [
     entries: [
       {
         title: 'Emerging Technology to Detect the Freshness of Fruits Using Carbon Dioxide, Oxygen and Humidity Sensors',
-        detail: 'With Prof. P.K.S.C. Jayasingha, 2021',
+        detail: 'Jayasingha, P.K.S.C., Sammani, K.S. (2021)',
       },
-    ],
-  },
-  {
-    heading: 'Certifications',
-    entries: [
-      { title: 'Business Management and Marketing (Foundation)', detail: 'International Business Studies Campus, 2024' },
-      { title: 'Human Resource Management (Foundation)', detail: 'International Business Studies Campus, 2024' },
     ],
   },
   { heading: 'Languages', entries: [{ title: 'English', detail: 'B2 upper intermediate (IELTS)' }] },

@@ -6,7 +6,8 @@
   --color-ink: #102a2e;
   --color-muted: #4b6569;
   --color-line: #cfdedf;
-  --color-deep: #0b4650;
+  --color-tint: #e6f0f0;
+  --color-deep: #083b44;
   --color-teal: #12707d;
   --color-mist: #bfdadd;
   --color-gold: #f4bd4a;
@@ -15,7 +16,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 5.5rem;
     color-scheme: light;
   }
 
