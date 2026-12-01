@@ -65,10 +65,10 @@ function Showcase() {
           {projects.map((p) => (
             <img
               key={p.id}
-              src={p.image.src}
-              width={p.image.width}
-              height={p.image.height}
-              alt={p.id === active.id ? p.image.alt : ''}
+              src={p.images[0].src}
+              width={p.images[0].width}
+              height={p.images[0].height}
+              alt={p.id === active.id ? p.images[0].alt : ''}
               aria-hidden={p.id !== active.id}
               className={`absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ${p.id === active.id ? 'opacity-100' : 'opacity-0'}`}
             />
@@ -136,20 +136,41 @@ function Chips({ items }: { items: string[] }) {
   )
 }
 
+function Gallery({ project: p }: { project: Project }) {
+  const [index, setIndex] = useState(0)
+  const image = p.images[index]
+
+  return (
+    <div className="flex min-w-0 flex-col justify-center gap-4 bg-tint p-4 sm:p-6 lg:p-8">
+      <External href={image.src} className="block overflow-hidden rounded-xl bg-white shadow-lg shadow-deep/10">
+        <img {...image} loading="lazy" className="block aspect-[16/10] w-full object-contain" />
+        <span className="sr-only">Open full-size screenshot</span>
+      </External>
+      <div role="group" aria-label={`${p.name} screenshots`} className="grid grid-cols-6 gap-2">
+        {p.images.map((shot, i) => (
+          <button
+            key={shot.src}
+            type="button"
+            aria-pressed={i === index}
+            aria-label={`Show screenshot ${i + 1} of ${p.images.length}: ${shot.alt}`}
+            onClick={() => setIndex(i)}
+            className="cursor-pointer overflow-hidden rounded-md bg-white opacity-70 ring-1 ring-line transition-opacity hover:opacity-100 aria-pressed:opacity-100 aria-pressed:ring-2 aria-pressed:ring-teal"
+          >
+            <img src={shot.src} alt="" width={shot.width} height={shot.height} loading="lazy" className="block aspect-[16/10] w-full object-cover object-top" />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function ProjectCard({ project: p }: { project: Project }) {
   return (
     <article
       id={p.id}
       className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white lg:grid lg:grid-cols-[1.35fr_1fr]"
     >
-      <External href={p.image.src} className="group block overflow-hidden bg-tint lg:flex lg:items-center lg:p-8">
-        <img
-          {...p.image}
-          loading="lazy"
-          className="block aspect-[1440/757] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.02] lg:aspect-auto lg:h-auto lg:rounded-xl lg:shadow-lg lg:shadow-deep/10"
-        />
-        <span className="sr-only">Open full-size screenshot</span>
-      </External>
+      <Gallery project={p} />
       <div className="flex grow flex-col p-6 sm:p-9">
         <p className="font-semibold text-teal">{p.kind}</p>
         <h3 className="mt-1 text-3xl font-bold tracking-tight">{p.name}</h3>

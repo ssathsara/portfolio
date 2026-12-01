@@ -21,7 +21,7 @@ export type Project = {
   flow: string[]
   stack: string[]
   repo: string
-  image: { src: string; alt: string; width: number; height: number }
+  images: { src: string; alt: string; width: number; height: number }[]
 }
 
 export const projects: Project[] = [
@@ -39,7 +39,14 @@ export const projects: Project[] = [
     flow: ['Vue app', 'Laravel API', 'MySQL + Redis'],
     stack: ['Laravel 13', 'Vue 3', 'TypeScript', 'Tailwind CSS', 'Pinia', 'Docker'],
     repo: 'https://github.com/ssathsara/cosmetic_clinic',
-    image: { src: '/projects/clinic.webp', alt: 'Clinic Manager booking page showing treatments and prices for a demo clinic', width: 1440, height: 900 },
+    images: [
+      { src: '/projects/clinic.webp', alt: 'Clinic Manager booking page showing treatments and prices for a demo clinic', width: 1440, height: 900 },
+      { src: '/projects/clinic-calendar-day.webp', alt: 'Clinic Manager calendar with a day of appointments for three staff members', width: 1440, height: 900 },
+      { src: '/projects/clinic-dashboard.webp', alt: 'Clinic Manager dashboard with appointment, patient and revenue figures', width: 1440, height: 900 },
+      { src: '/projects/clinic-staff.webp', alt: 'Clinic Manager staff page with weekly working hours', width: 1440, height: 900 },
+      { src: '/projects/clinic-inventory.webp', alt: 'Clinic Manager stock list with reorder levels and batch expiry dates', width: 1440, height: 900 },
+      { src: '/projects/clinic-reports.webp', alt: 'Clinic Manager report of appointments by period', width: 1440, height: 900 },
+    ],
   },
   {
     id: 'pos',
@@ -55,7 +62,14 @@ export const projects: Project[] = [
     flow: ['Vue renderer', 'Validated IPC', 'Electron services', 'SQLite'],
     stack: ['Electron', 'Vue 3', 'TypeScript', 'Drizzle ORM', 'Vitest', 'Playwright'],
     repo: 'https://github.com/ssathsara/pos-green-hut',
-    image: { src: '/projects/pos.webp', alt: 'Green Hut POS sale screen with a product grid and a two-item cart', width: 1440, height: 757 },
+    images: [
+      { src: '/projects/pos.webp', alt: 'Green Hut POS sale screen with a product grid and a two-item cart', width: 1440, height: 757 },
+      { src: '/projects/pos-payment.webp', alt: 'Green Hut POS payment window showing the change to give', width: 1440, height: 900 },
+      { src: '/projects/pos-receipt.webp', alt: 'Green Hut POS completed sale with a receipt preview', width: 1440, height: 900 },
+      { src: '/projects/pos-dashboard.webp', alt: 'Green Hut POS dashboard with sales, profit and best sellers', width: 1440, height: 900 },
+      { src: '/projects/pos-inventory.webp', alt: 'Green Hut POS inventory list with stock levels and value', width: 1440, height: 900 },
+      { src: '/projects/pos-reports.webp', alt: 'Green Hut POS profit and loss report', width: 1440, height: 900 },
+    ],
   },
   {
     id: 'docspace',
@@ -71,7 +85,14 @@ export const projects: Project[] = [
     flow: ['React SPA', 'Laravel API', 'Queue workers', 'MySQL'],
     stack: ['Laravel 12', 'React', 'TypeScript', 'PDF.js', 'Redis', 'Docker'],
     repo: 'https://github.com/ssathsara/pdf-editor',
-    image: { src: '/projects/docspace.webp', alt: 'DocSpace editor with a sample agreement open', width: 1440, height: 900 },
+    images: [
+      { src: '/projects/docspace.webp', alt: 'DocSpace editor with a sample agreement open', width: 1440, height: 900 },
+      { src: '/projects/docspace-comments.webp', alt: 'DocSpace viewer with the comments panel open', width: 1440, height: 900 },
+      { src: '/projects/docspace-share.webp', alt: 'DocSpace sharing window with access levels', width: 1440, height: 900 },
+      { src: '/projects/docspace-documents.webp', alt: 'DocSpace document library', width: 1440, height: 900 },
+      { src: '/projects/docspace-tools.webp', alt: 'DocSpace PDF tools, including merge, split and redact', width: 1440, height: 900 },
+      { src: '/projects/docspace-dashboard.webp', alt: 'DocSpace dashboard with recent documents and activity', width: 1440, height: 900 },
+    ],
   },
   {
     id: 'tuition',
@@ -87,7 +108,14 @@ export const projects: Project[] = [
     flow: ['Vue app', 'Laravel API', 'Job queue', 'MySQL'],
     stack: ['Laravel 12', 'Vue 3', 'TypeScript', 'Pinia', 'Redis', 'Docker'],
     repo: 'https://github.com/ssathsara/tutionpro',
-    image: { src: '/projects/tuition.webp', alt: 'TuitionPro dashboard showing attendance, fee collection and today’s classes', width: 1440, height: 900 },
+    images: [
+      { src: '/projects/tuition.webp', alt: 'TuitionPro dashboard showing attendance, fee collection and today’s classes', width: 1440, height: 900 },
+      { src: '/projects/tuition-analytics.webp', alt: 'TuitionPro analytics with revenue and attendance charts', width: 1440, height: 900 },
+      { src: '/projects/tuition-fees.webp', alt: 'TuitionPro fee invoices with paid and unpaid statuses', width: 1440, height: 900 },
+      { src: '/projects/tuition-timetable.webp', alt: 'TuitionPro weekly class timetable', width: 1440, height: 900 },
+      { src: '/projects/tuition-exams.webp', alt: 'TuitionPro online exams in English and Sinhala', width: 1440, height: 900 },
+      { src: '/projects/tuition-sessions.webp', alt: 'TuitionPro class and attendance list', width: 1440, height: 900 },
+    ],
   },
   {
     id: 'shopsphere',
@@ -103,7 +131,14 @@ export const projects: Project[] = [
     flow: ['React SPA', 'REST API', 'Service layer', 'MySQL'],
     stack: ['Laravel 12', 'React 19', 'Tailwind CSS', 'Recharts', 'PHPUnit', 'Vitest'],
     repo: 'https://github.com/ssathsara/e-commerce',
-    image: { src: '/projects/shopsphere.webp', alt: 'ShopSphere admin dashboard with revenue and order charts', width: 1440, height: 900 },
+    images: [
+      { src: '/projects/shopsphere.webp', alt: 'ShopSphere admin dashboard with revenue and order charts', width: 1440, height: 900 },
+      { src: '/projects/shopsphere-home.webp', alt: 'ShopSphere store home page', width: 1440, height: 900 },
+      { src: '/projects/shopsphere-catalog.webp', alt: 'ShopSphere product catalogue with category filters', width: 1440, height: 900 },
+      { src: '/projects/shopsphere-product.webp', alt: 'ShopSphere product page', width: 1440, height: 900 },
+      { src: '/projects/shopsphere-orders.webp', alt: 'ShopSphere admin order list with payment statuses', width: 1440, height: 900 },
+      { src: '/projects/shopsphere-reports.webp', alt: 'ShopSphere sales report', width: 1440, height: 900 },
+    ],
   },
 ]
 
