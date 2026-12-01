@@ -136,17 +136,17 @@ function Chips({ items }: { items: string[] }) {
   )
 }
 
-function ProjectCard({ project: p, featured }: { project: Project; featured: boolean }) {
+function ProjectCard({ project: p }: { project: Project }) {
   return (
     <article
       id={p.id}
-      className={`flex flex-col overflow-hidden rounded-3xl border border-line bg-white ${featured ? 'lg:col-span-2 lg:grid lg:grid-cols-[1.35fr_1fr]' : ''}`}
+      className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white lg:grid lg:grid-cols-[1.35fr_1fr]"
     >
-      <External href={p.image.src} className={`group block overflow-hidden bg-tint ${featured ? 'lg:flex lg:items-center lg:p-8' : ''}`}>
+      <External href={p.image.src} className="group block overflow-hidden bg-tint lg:flex lg:items-center lg:p-8">
         <img
           {...p.image}
           loading="lazy"
-          className={`block aspect-[1440/757] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.02] ${featured ? 'lg:aspect-auto lg:h-auto lg:rounded-xl lg:shadow-lg lg:shadow-deep/10' : ''}`}
+          className="block aspect-[1440/757] w-full object-cover object-top transition-transform duration-500 motion-safe:group-hover:scale-[1.02] lg:aspect-auto lg:h-auto lg:rounded-xl lg:shadow-lg lg:shadow-deep/10"
         />
         <span className="sr-only">Open full-size screenshot</span>
       </External>
@@ -188,8 +188,8 @@ export default function App() {
             <SectionTitle>Projects</SectionTitle>
             <p className="text-muted">Screenshots show demo data.</p>
           </div>
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {projects.map((p, i) => <ProjectCard key={p.id} project={p} featured={i === 0} />)}
+          <div className="mt-10 grid gap-6">
+            {projects.map((p) => <ProjectCard key={p.id} project={p} />)}
           </div>
         </section>
 
